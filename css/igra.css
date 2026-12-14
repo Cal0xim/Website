@@ -1,0 +1,35 @@
+/* Oblikovanje samo za stran z igro (igra.html) */
+
+.obrazec {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.obrazec input {
+  width: 320px;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid var(--rob);
+  border-radius: 6px;
+}
+
+.poskus {
+  color: var(--siva);
+}
+
+.prejsnji {
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: left;
+  list-style: none;
+}
+
+.prejsnji li {
+  background: white;
+  border: 2px solid var(--rob);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
