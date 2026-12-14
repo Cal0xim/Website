@@ -1,0 +1,11 @@
+/* Oblikovanje samo za stran s pravili (pravila.html) */
+
+.pravila {
+  text-align: left;
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+.pravila li {
+  margin-bottom: 10px;
+}
