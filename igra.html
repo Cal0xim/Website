@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igra – Ugani naslovnico</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/igra.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Ugani <span>naslovnico</span></a>
+    <nav>
+      <a href="index.html">Domov</a>
+      <a href="igra.html" class="aktivna">Igraj</a>
+      <a href="pravila.html">Pravila</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Katera igra je to?</h2>
+
+    <!-- Sem pride slika naslovnice -->
+    <div class="naslovnica" id="naslovnica">?</div>
+
+    <p class="poskus" id="poskus">Poskus 1 od 5</p>
+
+    <!-- Obrazec za ugibanje -->
+    <div class="obrazec">
+      <input type="text" id="odgovor" placeholder="Vpiši ime igre ...">
+      <button type="button" class="gumb" id="ugibaj">Ugibaj</button>
+    </div>
+
+    <!-- Sem se izpišejo prejšnji poskusi -->
+    <ul class="prejsnji" id="prejsnji-poskusi"></ul>
+
+    <div class="gumbi">
+      <button type="button" class="gumb drugi" id="predaj">Predaj se</button>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Ugani naslovnico</span>
+    <span>Projekt pri predmetu KIDS, FERI</span>
+  </footer>
+</body>
+</html>

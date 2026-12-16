@@ -1,0 +1,10 @@
+/* Oblikovanje samo za stran zmage (zmaga.html) */
+
+.ime-igre {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+h1 {
+  color: #2f8a4a;
+}
