@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\babelprovide[import,main]{slovenian}
+\usepackage{charter}
+\usepackage{microtype}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{dirtree}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{slike/}}
+\setlength{\parskip}{0.4em}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ugani naslovnico}
+\fancyhead[R]{\small Dokumentacija spletne strani}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\datoteka}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\large Naloga 7: Izdelava spletne strani\par}
+  \vspace{1.5cm}
+  {\Huge\bfseries Ugani naslovnico\par}
+  \vspace{0.5cm}
+  {\Large Dokumentacija spletne strani\par}
+  \vspace{2.5cm}
+  {\large
+  Blaž Hostnikar\\[0.3em]
+  Jaša Vodovnik\\[0.3em]
+  Aldin Abdić\par}
+  \vfill
+  {\large Predmet KIDS, FERI\\[0.3em] december 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%--------------------------------------------------------------------
+\section{Opis spletne strani}
+
+\emph{Ugani naslovnico} je spletna igra, pri kateri igralec na podlagi
+zamegljene naslovnice poskuša ugotoviti, iz katere videoigre je. Na voljo ima
+5~poskusov. Po vsakem napačnem odgovoru se naslovnica nekoliko izostri. Če igro
+ugane, zmaga, če porabi vse poskuse ali se preda, pa mu stran pokaže pravilen
+odgovor.
+
+Stran je izdelana po žičnih modelih in seznamu funkcionalnosti iz prejšnje
+naloge. Sestavlja jo pet povezanih HTML strani:
+
+\begin{itemize}
+  \item \textbf{Domov} (\datoteka{index.html}) je začetna stran z naslovom igre,
+        kratkim opisom in gumbom \emph{Igraj}.
+  \item \textbf{Igraj} (\datoteka{igra.html}) je zaslon igre z naslovnico,
+        števcem poskusov, poljem za vnos odgovora in seznamom prejšnjih poskusov.
+  \item \textbf{Pravila} (\datoteka{pravila.html}) na kratko razloži potek igre.
+  \item \textbf{Zmaga} (\datoteka{zmaga.html}) se prikaže po pravilnem odgovoru.
+  \item \textbf{Poraz} (\datoteka{poraz.html}) se prikaže, ko igralec porabi vse
+        poskuse ali se preda.
+\end{itemize}
+
+\paragraph{Trenutno stanje.}
+Strani so v tej fazi statične: vsebujejo vso postavitev, besedila, gumbe in
+navigacijo, vendar še nimajo skripte, ki bi izbirala naključno igro, preverjala
+odgovore in štela poskuse. Na mestih, kjer bo prikazana naslovnica, je zato za
+zdaj označba~\emph{?}. Strani zmage in poraza sta namenjeni odpiranju na koncu
+igre in zato nista del glavne navigacije.
+
+%--------------------------------------------------------------------
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Projekt je v repozitoriju \texttt{Cal0xim/Website}, delo pa poteka na veji
+\texttt{spletna-stran} oz.\ po združitvi na veji \texttt{main}. Mape in datoteke
+ter njihov namen so v preglednici~\ref{tab:struktura} in na
+sliki~\ref{fig:drevo}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.75\textwidth}
+\dirtree{%
+.1 Website/.
+.2 index.html.
+.2 igra.html.
+.2 pravila.html.
+.2 zmaga.html.
+.2 poraz.html.
+.2 css/.
+.3 style.css.
+.3 index.css.
+.3 igra.css.
+.3 pravila.css.
+.3 zmaga.css.
+.3 poraz.css.
+.2 latex/.
+.3 dokumentacija.tex.
+.3 slike/.
+.2 wireframe\_figma/.
+.2 .github/workflows/.
+.3 pages.yml.
+.2 .gitignore.
+.2 FUNKCIONALNOSTI.md.
+.2 README.md.
+}
+\end{minipage}
+\caption{Struktura repozitorija.}
+\label{fig:drevo}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Pot} & \textbf{Namen} \\
+\midrule
+\datoteka{index.html} & Začetna stran (domov). \\
+\datoteka{igra.html} & Zaslon igre. \\
+\datoteka{pravila.html} & Pravila igre. \\
+\datoteka{zmaga.html}, \datoteka{poraz.html} & Zaslona na koncu igre. \\
+\datoteka{css/style.css} & Skupno oblikovanje, ki ga uporabljajo vse strani:
+  barve, pisave, glava z navigacijo, vsebina, gumbi in noga. \\
+\datoteka{css/*.css} (ostale) & Oblikovanje, ki velja samo za posamezno stran
+  (npr.\ \datoteka{igra.css} za obrazec za ugibanje). \\
+\datoteka{latex/} & Dokumentacija v LaTeXu in slike zanjo. \\
+\datoteka{wireframe\_figma/} & Žični modeli, izvoženi iz orodja Figma. \\
+\datoteka{.github/workflows/pages.yml} & GitHub Action, ki stran objavi na
+  GitHub Pages. \\
+\datoteka{.gitignore} & Seznam datotek, ki jih Git ne spremlja (pomožne datoteke
+  LaTeXa, sistemske datoteke, nastavitve urejevalnika). \\
+\datoteka{FUNKCIONALNOSTI.md} & Seznam funkcionalnosti iz prejšnje naloge. \\
+\datoteka{README.md} & Kratek opis projekta in povezava do objavljene strani. \\
+\bottomrule
+\end{tabularx}
+\caption{Mape in datoteke v repozitoriju.}
+\label{tab:struktura}
+\end{table}
+
+\subsection{Strani in njihova povezanost}
+
+Vse strani imajo isto zgradbo: glavo z logotipom in navigacijo, vsebino
+(\texttt{main}) in nogo. Logotip \emph{Ugani naslovnico} vodi na domačo stran, v
+navigaciji pa so povezave \emph{Domov}, \emph{Igraj} in \emph{Pravila}. Povezava
+trenutne strani je v navigaciji poudarjena z oranžno črto (razred
+\texttt{aktivna}). Povezave med stranmi prikazuje preglednica~\ref{tab:povezave}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Stran} & \textbf{Vsebina} & \textbf{Povezave na druge strani} \\
+\midrule
+Domov & naslov, opis igre, polje z naslovnico & \emph{Igraj} $\to$ Igraj;
+  navigacija \\
+Igraj & naslovnica, števec poskusov, vnos odgovora, seznam prejšnjih poskusov,
+  gumba \emph{Ugibaj} in \emph{Predaj se} & navigacija \\
+Pravila & oštevilčena pravila igre & \emph{Začni igro} $\to$ Igraj;
+  navigacija \\
+Zmaga & sporočilo \emph{Pravilno!}, število poskusov, naslovnica in ime igre &
+  \emph{Igraj znova} $\to$ Igraj; \emph{Domov} $\to$ Domov \\
+Poraz & sporočilo \emph{Žal, nisi uganil.}, pravilen odgovor in naslovnica &
+  \emph{Poskusi znova} $\to$ Igraj; \emph{Domov} $\to$ Domov \\
+\bottomrule
+\end{tabularx}
+\caption{Povezave med stranmi.}
+\label{tab:povezave}
+\end{table}
+
+Strani so tako med seboj povezane v krog: iz domače strani ali pravil igralec
+pride v igro, iz igre na zaslon zmage ali poraza, od tam pa se lahko vrne v igro
+ali domov. Zaslona zmage in poraza se odpreta na koncu igre in zato nista v glavni
+navigaciji.
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} za zgradbo strani; jezik strani je nastavljen na
+        slovenščino (\texttt{lang="sl"}).
+  \item \textbf{CSS3} za oblikovanje: CSS spremenljivke za barve, \emph{flexbox}
+        za postavitev glave, vsebine in noge ter ločena datoteka za skupno
+        oblikovanje in po ena za vsako stran.
+  \item \textbf{Figma} za izdelavo žičnih modelov.
+  \item \textbf{Git} in \textbf{GitHub} za verzioniranje in sodelovanje; vse
+        delo poteka prek ukazne vrstice, vsak član na svoji veji.
+  \item \textbf{GitHub Pages} za objavo strani in \textbf{GitHub Actions} za
+        samodejno objavo ob spremembi HTML datotek na veji \texttt{main}.
+  \item \textbf{\LaTeX} za to dokumentacijo.
+\end{itemize}
+
+\subsection{Prenos in odpiranje projekta na lastnem računalniku}
+
+Potrebujemo le Git in spletni brskalnik.
+
+\begin{enumerate}
+  \item Repozitorij prenesemo:
+  \begin{verbatim}
+git clone https://github.com/Cal0xim/Website.git
+cd Website
+  \end{verbatim}
+  \item Če delo še ni združeno v vejo \texttt{main}, preklopimo na vejo s
+        stranjo:
+  \begin{verbatim}
+git checkout spletna-stran
+  \end{verbatim}
+  \item Odpremo datoteko \datoteka{index.html} v brskalniku (dvojni klik ali
+        \emph{Open with}). Ker stran ne potrebuje strežnika, to zadošča.
+  \item Po želji lahko zaženemo preprost lokalni strežnik in stran odpremo na
+        naslovu \url{http://localhost:8000}:
+  \begin{verbatim}
+python3 -m http.server 8000
+  \end{verbatim}
+\end{enumerate}
+
+Dokumentacijo prevedemo z ukazom \texttt{pdflatex dokumentacija.tex} v mapi
+\datoteka{latex} (dvakrat, da se uredita kazalo in sklici).
+
+\subsection{Objava na GitHub Pages}
+
+Stran je objavljena na naslovu
+\url{https://cal0xim.github.io/Website/}. Datoteka
+\url{.github/workflows/pages.yml} ob vsakem pushu na vejo \texttt{main},
+ki spremeni HTML datoteke, stran samodejno zgradi in objavi. Povezava do
+objavljene strani je zapisana tudi v \datoteka{README.md}.
+
+%--------------------------------------------------------------------
+\section{Navodila za uporabo}
+
+\subsection{Premikanje po strani}
+
+Na vrhu vsake strani je glava z navigacijo. Klik na logotip vedno vrne na
+domačo stran, povezave \emph{Domov}, \emph{Igraj} in \emph{Pravila} pa vodijo na
+istoimenske strani. Stran, na kateri je obiskovalec, je v navigaciji podčrtana
+z oranžno črto. Na dnu strani je noga z imenom projekta.
+
+\subsection{Domov}
+
+Domača stran (slika~\ref{fig:index}) pove, za kakšno igro gre: pokažemo
+zamegljeno naslovnico videoigre, igralec pa mora uganiti, katera igra je to.
+Ima 5~poskusov. Z gumbom \emph{Igraj} začne igro.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{stran_index.png}
+  \caption{Domača stran z navodilom in gumbom \emph{Igraj}.}
+  \label{fig:index}
+\end{figure}
+
+\subsection{Igraj}
+
+Na zaslonu igre (slika~\ref{fig:igra}) igralec vidi naslovnico in pod njo
+števec poskusov (npr.\ \emph{Poskus 1 od 5}). Ime igre vpiše v polje
+\emph{Vpiši ime igre \dots} in odgovor odda z gumbom \emph{Ugibaj}. Napačni
+odgovori se izpišejo na seznamu pod poljem, da jih igralec ne ponavlja. Z gumbom
+\emph{Predaj se} lahko igro prekine in si ogleda pravilen odgovor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{stran_igra.png}
+  \caption{Zaslon igre s poljem za vnos odgovora.}
+  \label{fig:igra}
+\end{figure}
+
+\subsection{Pravila}
+
+Stran s pravili (slika~\ref{fig:pravila}) v petih točkah razloži potek igre: kaj
+igralec vidi na začetku, kako ugiba, kaj se zgodi po napačnem odgovoru, koliko
+poskusov ima in kdaj se igra konča. Z gumbom \emph{Začni igro} prestopi na
+zaslon igre.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{stran_pravila.png}
+  \caption{Stran s pravili igre.}
+  \label{fig:pravila}
+\end{figure}
+
+\subsection{Zmaga in poraz}
+
+Ko igralec ugane ime igre, se prikaže zaslon zmage (slika~\ref{fig:zmaga}) s
+sporočilom \emph{Pravilno!}, številom porabljenih poskusov, polno naslovnico in
+imenom igre. Če porabi vseh pet poskusov ali se preda, se prikaže zaslon poraza
+(slika~\ref{fig:poraz}) s pravilnim odgovorom. Na obeh zaslonih lahko igralec
+začne novo igro (\emph{Igraj znova} oz.\ \emph{Poskusi znova}) ali se vrne na
+domačo stran z gumbom \emph{Domov}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{stran_zmaga.png}
+  \caption{Zaslon zmage.}
+  \label{fig:zmaga}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{stran_poraz.png}
+  \caption{Zaslon poraza.}
+  \label{fig:poraz}
+\end{figure}
+
+\end{document}
